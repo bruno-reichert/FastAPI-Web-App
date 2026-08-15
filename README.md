@@ -62,3 +62,70 @@ _Como rodar com Docker_
 docker build -t fastapi-web-app .
 docker run -p 8080:8080 fastapi-web-app
 ```
+
+---
+
+**Note:** This project was built following Corey Schafer's complete FastAPI course (https://github.com/CoreyMSchafer/FastAPI-19-Deployment-Docker-GCR), including the deployment step with Docker (originally to Google Cloud Run, later migrated — see "Infrastructure" below).
+
+_About the project_
+
+A full-stack blog web application, built entirely with FastAPI — unlike projects such as Bookly (a pure API, no interface) or the React movie app (a separate front-end consuming an external API), here both the back-end logic and the interface (server-rendered via Jinja templates) are served by the same Python application.
+
+**Demo:** [fastapi-web-app-3xta.onrender.com](https://fastapi-web-app-3xta.onrender.com/)
+
+_Infrastructure_
+
+The project was originally deployed to Google Cloud Run, following the tutorial. I migrated the deployment to Render to avoid needing to keep an active Google Cloud billing account — even within the Always Free tier, Cloud Run requires a payment method linked to the project, which keeps a residual risk of unexpected charges. Since the database (Neon), image storage (Amazon S3), and the email service were already external services independent of Google Cloud, the migration only required moving the container itself — with no database changes or data loss.
+
+_Features_
+- User authentication (signup, login, and email password recovery)
+- Creating, editing, and deleting posts (CRUD), with a likes system
+- Profile picture uploads, stored on Amazon S3
+- PostgreSQL database persistence (hosted via Neon), with Alembic migrations
+- Automated tests (pytest)
+- HTTP security headers configured via middleware
+- Containerization with Docker (multi-stage build, non-root user)
+- Production deployment via Render
+
+_Technologies_
+- Python, FastAPI, SQLAlchemy (async)
+- Jinja2 (templates)
+- PostgreSQL (via Neon), Alembic (migrations)
+- Amazon S3 (image storage)
+- Pytest (automated tests)
+- Docker, Render
+- Dependency management via `uv`
+
+_Running locally_
+```bash
+git clone [your repository]
+cd fastapi_blog
+uv sync
+```
+Set up your `.env` file with the required variables (database, S3, email, secret key, frontend URL):
+```env
+DATABASE_URL=postgresql+psycopg://user:password@host/dbname
+SECRET_KEY=your_secret_key
+S3_BUCKET_NAME=your_bucket
+S3_ACCESS_KEY_ID=your_key
+S3_SECRET_ACCESS_KEY=your_s3_secret_key
+MAIL_SERVER=smtp.example.com
+MAIL_USERNAME=your_email
+MAIL_PASSWORD=your_password
+FRONTEND_URL=http://localhost:8000
+```
+```bash
+uv run alembic upgrade head
+uv run fastapi dev main.py
+```
+
+_Running tests_
+```bash
+uv run pytest
+```
+
+_Running with Docker_
+```bash
+docker build -t fastapi-web-app .
+docker run -p 8080:8080 fastapi-web-app
+```
