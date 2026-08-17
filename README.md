@@ -6,6 +6,8 @@ Aplicação web full-stack de blog, construída inteiramente com FastAPI — dif
 
 **Demo:** [fastapi-web-app-3xta.onrender.com](https://fastapi-web-app-3xta.onrender.com/)
 
+Conta de teste para explorar endpoints autenticados sem passar pelo fluxo de verificação por e-mail (que usa uma caixa de testes/sandbox): `email: webappdemo@mail.com` / `senha: webappdemo`
+
 _Infraestrutura_
 
 O projeto foi originalmente implantado no Google Cloud Run, seguindo o tutorial. Migrei o deploy para o Render para evitar a necessidade de manter uma conta de faturamento do Google Cloud ativa — mesmo dentro da camada gratuita (Always Free), o Cloud Run exige uma forma de pagamento vinculada ao projeto, o que mantém um risco residual de cobranças inesperadas. Como o banco de dados (Neon), o armazenamento de imagens (Amazon S3), e o serviço de e-mail já eram serviços externos independentes do Google Cloud, a migração exigiu apenas mover o container em si — sem nenhuma mudança de banco de dados ou perda de dados.
@@ -72,6 +74,8 @@ _About the project_
 A full-stack blog web application, built entirely with FastAPI — unlike projects such as Bookly (a pure API, no interface) or the React movie app (a separate front-end consuming an external API), here both the back-end logic and the interface (server-rendered via Jinja templates) are served by the same Python application.
 
 **Demo:** [fastapi-web-app-3xta.onrender.com](https://fastapi-web-app-3xta.onrender.com/)
+
+Demo account for exploring authenticated endpoints without going through the email verification flow (which uses a sandbox inbox): `email: webappdemo@mail.com` / `password: webappdemo`
 
 _Infrastructure_
 
