@@ -2,6 +2,7 @@ import uuid
 from io import BytesIO
 
 import boto3
+from botocore.config import Config
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
@@ -23,8 +24,11 @@ def _get_s3_client():
             else None
         ),
         endpoint_url=settings.s3_endpoint_url,
+        config=Config(
+            request_checksum_calculation="when_required",
+            response_checksum_validation="when_required",
+        ),
     )
-
 
 def process_profile_image(content: bytes) -> tuple[bytes, str]:
     with Image.open(BytesIO(content)) as original:

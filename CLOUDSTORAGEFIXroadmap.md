@@ -1,11 +1,11 @@
 # Backblaze B2 Migration & Recruiter-Proofing Roadmap
 
 ## Phase 1: Backblaze B2 Setup
-- [ ] Create a Backblaze B2 account (no credit card required for the 10 GB free tier).
-- [ ] Create a new **Public** bucket (so browsers can load `<img>` tags directly via HTTPS without presigned URLs).
-- [ ] Note your bucket's **S3-Compatible Endpoint** (e.g., `s3.<region>.backblazeb2.com`) and **Region** (e.g., `us-west-004`).
-- [ ] Note your bucket's **Public URL format** (either the S3-style URL or Backblaze's Friendly URL `https://f00X.backblazeb2.com/file/<bucket-name>`).
-- [ ] Create an **Application Key** scoped specifically to this bucket with Read & Write permissions, and save the `keyID` and `applicationKey`.
+- [X] Create a Backblaze B2 account (no credit card required for the 10 GB free tier).
+- [X] Create a new **Public** bucket (so browsers can load `<img>` tags directly via HTTPS without presigned URLs).
+- [X] Note your bucket's **S3-Compatible Endpoint** (e.g., `s3.<region>.backblazeb2.com`) and **Region** (e.g., `us-west-004`).
+- [X] Note your bucket's **Public URL format** (either the S3-style URL or Backblaze's Friendly URL `https://f00X.backblazeb2.com/file/<bucket-name>`).
+- [X] Create an **Application Key** scoped specifically to this bucket with Read & Write permissions, and save the `keyID` and `applicationKey`.
 
 ## Phase 2: Backend Configuration & Code Updates
 - [ ] **Make public image URLs provider-agnostic (`config.py` & `models.py`)**
