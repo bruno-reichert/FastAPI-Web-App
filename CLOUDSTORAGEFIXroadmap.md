@@ -8,12 +8,12 @@
 - [X] Create an **Application Key** scoped specifically to this bucket with Read & Write permissions, and save the `keyID` and `applicationKey`.
 
 ## Phase 2: Backend Configuration & Code Updates
-- [ ] **Make public image URLs provider-agnostic (`config.py` & `models.py`)**
+- [X] **Make public image URLs provider-agnostic (`config.py` & `models.py`)**
   - Add an optional `s3_public_url` setting in `config.py` so the app is not coupled to AWS's URL format.
   - Update the `User.image_path` property in `models.py` to build URLs using `s3_public_url` when set (falling back to the existing format if unset so tests continue working cleanly).
-- [ ] **Verify `boto3` + Backblaze B2 compatibility (`image_utils.py`)**
+- [X] **Verify `boto3` + Backblaze B2 compatibility (`image_utils.py`)**
   - Note: Newer `boto3` versions (`1.43+` in `pyproject.toml`) send automatic request checksums by default, which can occasionally trip up S3-compatible providers like B2. Verify during testing whether `botocore.config.Config` needs checksum/addressing-style tweaks.
-- [ ] **Harden image deletion (`image_utils.py` / `routers/users.py`)**
+- [X] **Harden image deletion (`image_utils.py` / `routers/users.py`)**
   - Ensure `delete_profile_image` gracefully handles missing objects or storage errors (logging instead of crashing) so deleting a user or swapping an old AWS-era avatar doesn't throw a 500 error.
 
 ## Phase 3: Local Verification

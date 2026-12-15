@@ -9,6 +9,8 @@ from fastapi.exception_handlers import (
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from fastapi.responses import FileResponse, Response
+from image_utils import get_profile_image
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -54,6 +56,17 @@ async def add_security_headers(request: Request, call_next):
 
     return response
 
+@app.get("/media/profile_pics/{filename}", include_in_schema=False)
+async def serve_profile_pic(filename: str):
+    image_bytes = await get_profile_image(filename)
+    if image_bytes:
+        return Response(
+            content=image_bytes,
+            media_type="image/jpeg",
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+    # Fallback to default avatar if image doesn't exist in B2
+    return FileResponse("static/profile_pics/default.jpg")
 
 @app.get("/health")
 async def health_check(db: Annotated[AsyncSession, Depends(get_db)]):

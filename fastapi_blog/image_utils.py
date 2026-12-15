@@ -1,12 +1,16 @@
+import logging
 import uuid
 from io import BytesIO
 
 import boto3
 from botocore.config import Config
+from botocore.exceptions import BotoCoreError, ClientError
 from PIL import Image, ImageOps
 from starlette.concurrency import run_in_threadpool
 
 from config import settings
+
+logger = logging.getLogger(__name__)
 
 
 def _get_s3_client():
@@ -29,6 +33,7 @@ def _get_s3_client():
             response_checksum_validation="when_required",
         ),
     )
+
 
 def process_profile_image(content: bytes) -> tuple[bytes, str]:
     with Image.open(BytesIO(content)) as original:
@@ -63,6 +68,21 @@ def _delete_from_s3(key: str) -> None:
     s3.delete_object(Bucket=settings.s3_bucket_name, Key=key)
 
 
+def _get_from_s3(key: str) -> bytes | None:
+    s3 = _get_s3_client()
+    try:
+        response = s3.get_object(Bucket=settings.s3_bucket_name, Key=key)
+        return response["Body"].read()
+    except ClientError as e:
+        if e.response["Error"]["Code"] in ("NoSuchKey", "404"):
+            return None
+        logger.warning("Error fetching %s from S3: %s", key, e)
+        return None
+    except BotoCoreError as e:
+        logger.warning("BotoCore error fetching %s from S3: %s", key, e)
+        return None
+
+
 async def upload_profile_image(file_bytes: bytes, filename: str) -> None:
     key = f"profile_pics/{filename}"
     await run_in_threadpool(_upload_to_s3, file_bytes, key)
@@ -72,4 +92,12 @@ async def delete_profile_image(filename: str | None) -> None:
     if filename is None:
         return
     key = f"profile_pics/{filename}"
-    await run_in_threadpool(_delete_from_s3, key)
+    try:
+        await run_in_threadpool(_delete_from_s3, key)
+    except (BotoCoreError, ClientError) as e:
+        logger.warning("Failed to delete %s from S3: %s", key, e)
+
+
+async def get_profile_image(filename: str) -> bytes | None:
+    key = f"profile_pics/{filename}"
+    return await run_in_threadpool(_get_from_s3, key)
