@@ -17,9 +17,9 @@
   - Ensure `delete_profile_image` gracefully handles missing objects or storage errors (logging instead of crashing) so deleting a user or swapping an old AWS-era avatar doesn't throw a 500 error.
 
 ## Phase 3: Local Verification
-- [ ] Update local `.env` with the new Backblaze B2 values (`S3_BUCKET_NAME`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT_URL`, and `S3_PUBLIC_URL`).
-- [ ] Run `uv run check_s3.py` to confirm upload and delete work against Backblaze B2.
-- [ ] Upload a test profile image locally and open the resulting `image_path` URL directly in a browser to verify public read access works (no 401/403).
+- [X] Update local `.env` with the new Backblaze B2 values (`S3_BUCKET_NAME`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT_URL`, and `S3_PUBLIC_URL`).
+- [X] Run `uv run check_s3.py` to confirm upload and delete work against Backblaze B2.
+- [X] Upload a test profile image locally and open the resulting `image_path` URL directly in a browser to verify public read access works (no 401/403).
 
 ## Phase 4: Frontend Recruiter-Proofing (`templates/`)
 - [ ] Add a clean `onerror` fallback to `/static/profile_pics/default.jpg` on avatar `<img>` elements in:
