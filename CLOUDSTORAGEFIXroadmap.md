@@ -22,12 +22,12 @@
 - [X] Upload a test profile image locally and open the resulting `image_path` URL directly in a browser to verify public read access works (no 401/403).
 
 ## Phase 4: Frontend Recruiter-Proofing (`templates/`)
-- [ ] Add a clean `onerror` fallback to `/static/profile_pics/default.jpg` on avatar `<img>` elements in:
+- [X] Add a clean `onerror` fallback to `/static/profile_pics/default.jpg` on avatar `<img>` elements in:
   - `templates/home.html` (both Jinja-rendered posts and the JS `createPostHTML` template)
   - `templates/post.html`
   - `templates/user_posts.html`
   - `templates/account.html`
-- [ ] This guarantees a recruiter never sees a broken image icon even if an old image reference goes missing.
+- [X] This guarantees a recruiter never sees a broken image icon even if an old image reference goes missing.
 
 ## Phase 5: Tests (`tests/`)
 - [ ] Update `tests/conftest.py` if any new settings/env vars need test defaults.

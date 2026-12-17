@@ -9,7 +9,8 @@
              alt="{{ post.author.username }}'s profile picture"
              width="64"
              height="64"
-             loading="lazy">
+             loading="lazy"
+             onerror="this.onerror=null; this.src='/static/profile_pics/default.jpg';">
         <div class="flex-grow-1">
           <div class="article-metadata mb-2">
             <a class="me-2"
