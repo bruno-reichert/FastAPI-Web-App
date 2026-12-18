@@ -30,9 +30,9 @@
 - [X] This guarantees a recruiter never sees a broken image icon even if an old image reference goes missing.
 
 ## Phase 5: Tests (`tests/`)
-- [ ] Update `tests/conftest.py` if any new settings/env vars need test defaults.
-- [ ] Check `tests/test_users.py` (`test_upload_profile_picture`), specifically the `"s3" in data["image_path"]` assertion, and add/adjust tests for custom `s3_public_url` behavior if needed.
-- [ ] Run the full `pytest` suite and verify all tests pass with `moto`.
+- [X] Update `tests/conftest.py` if any new settings/env vars need test defaults.
+- [X] Check `tests/test_users.py` (`test_upload_profile_picture`), specifically the `"s3" in data["image_path"]` assertion, and add/adjust tests for custom `s3_public_url` behavior if needed.
+- [X] Run the full `pytest` suite and verify all tests pass with `moto`.
 
 ## Phase 6: Render Deployment & Data Sync
 - [ ] Add/update the Backblaze B2 environment variables in the Render dashboard (`S3_BUCKET_NAME`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT_URL`, `S3_PUBLIC_URL`).

@@ -1,16 +1,14 @@
 import asyncio
 import os
-import selectors
+import sys
 from collections.abc import AsyncGenerator
+from config import settings
+settings.s3_endpoint_url == None
 
-# Fix for psycopg on Windows - use SelectorEventLoop instead of ProactorEventLoop
-asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
-
-os.environ["DATABASE_URL"] = (
-    "postgresql+psycopg://bloguser:blogpass@localhost/testblog"
-)
+os.environ["DATABASE_URL"] = "sqlite+aiosqlite:///./test.db"
 os.environ["S3_BUCKET_NAME"] = "test-bucket"
 os.environ["SECRET_KEY"] = "test-secret-key-for-testing-only"
+os.environ["S3_ENDPOINT_URL"] = ""  # <--- CRUCIAL: Resets endpoint so moto intercepts it!
 
 os.environ["S3_ACCESS_KEY_ID"] = "testing"
 os.environ["S3_SECRET_ACCESS_KEY"] = "testing"
@@ -27,6 +25,7 @@ from moto import mock_aws
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
 
+import models  # <--- CRUCIAL: Registers User, Post, etc. on Base.metadata!
 from database import Base, get_db
 from main import app
 
@@ -35,8 +34,9 @@ pytest_plugins = ["anyio"]
 
 @pytest.fixture(scope="session")
 def anyio_backend():
+    if sys.platform == "win32":
+        return ("asyncio", {"loop_factory": asyncio.SelectorEventLoop})
     return "asyncio"
-
 
 @pytest.fixture(scope="session")
 def test_engine():
@@ -58,6 +58,11 @@ async def setup_database(test_engine):
         await conn.run_sync(Base.metadata.drop_all)
 
     await test_engine.dispose()
+    if os.path.exists("test.db"):
+        try:
+            os.remove("test.db")
+        except OSError:
+            pass
 
 
 @pytest.fixture
@@ -65,24 +70,19 @@ async def db_session(
     test_engine,
     setup_database,
 ) -> AsyncGenerator[AsyncSession]:
-    conn = await test_engine.connect()
-    trans = await conn.begin()
-
     test_async_session = async_sessionmaker(
-        bind=conn,
+        bind=test_engine,
         class_=AsyncSession,
         expire_on_commit=False,
-        join_transaction_mode="create_savepoint",
     )
 
     async with test_async_session() as session:
-        try:
-            yield session
-        finally:
-            await session.close()
-            await trans.rollback()
-            await conn.close()
+        yield session
 
+    # Clean up all tables after each test so every test runs in a clean state
+    async with test_engine.begin() as conn:
+        await conn.run_sync(Base.metadata.drop_all)
+        await conn.run_sync(Base.metadata.create_all)
 
 @pytest.fixture
 def mocked_aws():

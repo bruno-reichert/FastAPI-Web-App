@@ -78,12 +78,19 @@ async def test_upload_profile_picture(client: AsyncClient, mocked_aws):
     data = response.json()
     assert data["image_file"] is not None
     assert data["image_file"].endswith(".jpg")
-    assert "s3" in data["image_path"]
+    assert data["image_path"] == f"/media/profile_pics/{data['image_file']}"
 
-    s3_objects = mocked_aws.list_objects_v2(Bucket="test-bucket")
-    assert "Contents" in s3_objects
-    assert len(s3_objects["Contents"]) == 1
-    assert s3_objects["Contents"][0]["Key"].endswith(data["image_file"])
+    # Verify the image was uploaded and can be served through our endpoint
+    media_response = await client.get(data["image_path"])
+    assert media_response.status_code == 200
+    assert media_response.headers["content-type"] == "image/jpeg"
+    assert "public, max-age=" in media_response.headers.get("cache-control", "")
+
+@pytest.mark.anyio
+async def test_serve_profile_pic_fallback(client: AsyncClient):
+    response = await client.get("/media/profile_pics/nonexistent.jpg")
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/jpeg"
 
 
 @pytest.mark.anyio

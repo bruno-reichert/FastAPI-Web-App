@@ -27,7 +27,7 @@ def _get_s3_client():
             if settings.s3_secret_access_key
             else None
         ),
-        endpoint_url=settings.s3_endpoint_url,
+        endpoint_url=settings.s3_endpoint_url or None,
         config=Config(
             request_checksum_calculation="when_required",
             response_checksum_validation="when_required",
