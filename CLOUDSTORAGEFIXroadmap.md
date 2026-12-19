@@ -35,13 +35,13 @@
 - [X] Run the full `pytest` suite and verify all tests pass with `moto`.
 
 ## Phase 6: Render Deployment & Data Sync
-- [ ] Add/update the Backblaze B2 environment variables in the Render dashboard (`S3_BUCKET_NAME`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT_URL`, `S3_PUBLIC_URL`).
-- [ ] Push code changes to GitHub and deploy to Render.
-- [ ] Sync existing seeded users in the live Render database so their `image_file` values point to real files in the new B2 bucket:
+- [X] Add/update the Backblaze B2 environment variables in the Render dashboard (`S3_BUCKET_NAME`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_ENDPOINT_URL`, `S3_PUBLIC_URL`).
+- [X] Push code changes to GitHub and deploy to Render.
+- [X] Sync existing seeded users in the live Render database so their `image_file` values point to real files in the new B2 bucket:
   - Either re-run `populate_db.py` (if wiping/re-seeding the live DB is okay) **or**
   - Upload the 5 `populate_images/` avatars to B2 and update only the existing seeded users without deleting live posts.
 
 ## Phase 7: Production Smoke Test
-- [ ] Visit the live Render URL and confirm all homepage/post avatars load cleanly with 200 status codes.
-- [ ] Log in, navigate to `/account`, upload a new profile picture, and verify it saves, displays, and persists across page reloads/redeploys.
-- [ ] Check `/health` and browser DevTools console/network tab for zero 403/404 image errors.
+- [X] Visit the live Render URL and confirm all homepage/post avatars load cleanly with 200 status codes.
+- [X] Log in, navigate to `/account`, upload a new profile picture, and verify it saves, displays, and persists across page reloads/redeploys.
+- [X] Check `/health` and browser DevTools console/network tab for zero 403/404 image errors.
